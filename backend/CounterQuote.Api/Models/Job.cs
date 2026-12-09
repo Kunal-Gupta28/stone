@@ -9,7 +9,11 @@ public class Job
     [Required]
     public string CustomerName { get; set; } = "";
 
+    [Required]
     public string Material { get; set; } = "";
+
+    [Required]
+    public string CounterShape { get; set; } = "";
 
     public DateTime CreatedDate { get; set; }
 }

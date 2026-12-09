@@ -1,5 +1,6 @@
 using CounterQuote.Api.Data;
 using CounterQuote.Api.Models;
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -31,8 +32,20 @@ public class JobsController(AppDbContext db) : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<Job>> Create(Job job)
+    public async Task<ActionResult<Job>> Create(CreateJobRequest request)
     {
+        if (string.IsNullOrWhiteSpace(request.CustomerName)) ModelState.AddModelError(nameof(request.CustomerName), "Customer name is required.");
+        if (string.IsNullOrWhiteSpace(request.Material)) ModelState.AddModelError(nameof(request.Material), "Material is required.");
+        if (string.IsNullOrWhiteSpace(request.CounterShape)) ModelState.AddModelError(nameof(request.CounterShape), "Counter shape is required.");
+        if (!TryValidateModel(request))
+            return ValidationProblem(ModelState);
+
+        var job = new Job
+        {
+            CustomerName = request.CustomerName.Trim(),
+            Material = request.Material,
+            CounterShape = request.CounterShape,
+        };
         job.Id = 0;
         job.CreatedDate = DateTime.UtcNow;
         db.Jobs.Add(job);
@@ -53,4 +66,16 @@ public class JobsController(AppDbContext db) : ControllerBase
         await db.SaveChangesAsync();
         return job;
     }
+}
+
+public sealed class CreateJobRequest
+{
+    [Required, MinLength(1)]
+    public string CustomerName { get; init; } = "";
+
+    [Required]
+    public string Material { get; init; } = "";
+
+    [Required]
+    public string CounterShape { get; init; } = "";
 }

@@ -9,6 +9,7 @@ import { JobsPage } from "./pages/JobsPage";
 import { NewJobPage } from "./pages/NewJobPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import "./index.css";
+import { AppProvider } from "./context/AppContext";
 
 function RoutedApp() {
   return (
@@ -26,9 +27,7 @@ function RoutedApp() {
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={new QueryClient()}>
-      <BrowserRouter>
-        <RoutedApp />
-      </BrowserRouter>
+      <AppProvider><BrowserRouter><RoutedApp /></BrowserRouter></AppProvider>
     </QueryClientProvider>
   </StrictMode>,
 );
