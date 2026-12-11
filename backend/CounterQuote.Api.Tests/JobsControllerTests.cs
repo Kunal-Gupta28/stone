@@ -25,24 +25,23 @@ public class JobsControllerTests : IDisposable
     public async Task Created_job_can_be_read_back()
     {
         using (AppDbContext db = CreateDb())
-            await new JobsController(db).Create(new CreateJobRequest { CustomerName = "Rivera", Material = "Quartz", CounterShape = "L-shape" });
+            await new JobsController(db).Create(new Job { CustomerName = "Rivera", Material = "Quartz" });
 
         using AppDbContext readDb = CreateDb();
-        Job job = readDb.Jobs.Single();
+        Job job = Assert.Single(await new JobsController(readDb).GetAll());
         Assert.Equal("Rivera", job.CustomerName);
         Assert.Equal("Quartz", job.Material);
-        Assert.Equal("L-shape", job.CounterShape);
     }
 
     [Fact]
     public async Task Updating_a_job_saves_the_changes_and_keeps_its_created_date()
     {
         using AppDbContext db = CreateDb();
-        db.Jobs.Add(new Job { CustomerName = "Rivera", Material = "Quartz", CounterShape = "Rectangle", CreatedDate = new DateTime(2026, 1, 2) });
+        db.Jobs.Add(new Job { CustomerName = "Rivera", Material = "Quartz", CreatedDate = new DateTime(2026, 1, 2) });
         db.SaveChanges();
         int id = db.Jobs.Single().Id;
 
-        await new JobsController(db).Update(id, new Job { CustomerName = "Rivera", Material = "Marble", CounterShape = "Rectangle" });
+        await new JobsController(db).Update(id, new Job { CustomerName = "Rivera", Material = "Marble" });
 
         using AppDbContext readDb = CreateDb();
         Job job = readDb.Jobs.Single();

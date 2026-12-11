@@ -10,7 +10,7 @@ backend/CounterQuote.Api/
   Data/          AppDbContext: one DbSet per table
   Migrations/    generated database changes; don't edit by hand
   Controllers/   the API; returns the models directly
-  Program.cs     startup; applies migrations, adds two sample jobs
+  Program.cs     startup; applies migrations, upgrades older databases, adds sample jobs
 backend/CounterQuote.Api.Tests/   xUnit tests on an in-memory SQLite database
 frontend/src/
   api.ts         types and calls to the API
@@ -19,7 +19,7 @@ frontend/src/
 data/app.db      the database, created on first run
 ```
 
-The web app runs on port 5173 and the API on 5080. Vite sends `/api` to the API. Try API calls at http://localhost:5080/swagger.
+The web app runs on port 5173 and the API on 5080. Vite sends `/api` to the API. Try API calls at http://localhost:5080/swagger. The API applies migrations at startup. Databases created by earlier builds with `EnsureCreated()` are upgraded in place.
 
 ## Commands
 

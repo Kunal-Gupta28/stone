@@ -30,12 +30,26 @@ namespace CounterQuote.Api.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("CounterShape")
+                    b.Property<string>("EdgeProfile")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("LayoutJson")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Material")
                         .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ShapeType")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("TotalPrice")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("TotalSqFt")
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");

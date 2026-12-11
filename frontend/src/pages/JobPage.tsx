@@ -1,91 +1,64 @@
-import { useQuery } from "@tanstack/react-query";
-import { useParams } from "react-router-dom";
-import { useEffect, useState } from "react";
-import { getJob, updateJob } from "../api";
-import { Link } from "react-router-dom";
-import { QuoteBuilder } from "../components/QuoteBuilder";
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { getJob, updateJob } from '../api';
+import QuoteStudio from '../components/QuoteStudio';
 
 export function JobPage() {
-  const id = Number(useParams().id);
-  const { data: job, error } = useQuery({
-    queryKey: ["jobs", id],
-    queryFn: () => getJob(id),
-    retry: false,
+  const { id } = useParams();
+  const jobId = Number(id);
+  const queryClient = useQueryClient();
+  const [savedNotice, setSavedNotice] = useState(false);
+
+  const { data: job, isLoading, error } = useQuery({
+    queryKey: ['job', jobId],
+    queryFn: () => getJob(jobId),
+    enabled: Number.isFinite(jobId),
   });
-  const [status, setStatus] = useState("New");
-  const [material, setMaterial] = useState("Granite");
 
-  useEffect(() => {
-    if (job) {
-      setStatus(
-        localStorage.getItem(`counter-quote:status:${job.id}`) ?? "New",
-      );
-      setMaterial(job.material);
-    }
-  }, [job]);
-
-  if (error)
-    return (
-      <section className="state-page state-page--centered">
-        <p className="eyebrow">Couldn’t find that job</p>
-        <h1>This job isn’t available.</h1>
-        <p className="state-copy">
-          It may have been removed or the link may be incorrect.
-        </p>
-        <Link to="/" className="button">
-          Back to jobs
-        </Link>
-      </section>
-    );
-  if (!job)
-    return (
-      <div className="loading-state">
-        <span className="loader" />
-        Loading job details
-      </div>
-    );
-
-  const updateStatus = (nextStatus: string) => {
-    setStatus(nextStatus);
-    localStorage.setItem(`counter-quote:status:${job.id}`, nextStatus);
-  };
-  const updateMaterial = (nextMaterial: string) => {
-    setMaterial(nextMaterial);
-    updateJob({
-      ...job,
-      material: nextMaterial,
-      counterShape: job.counterShape ?? "Rectangle",
-    }).catch(() => {
-      setMaterial(job.material);
-    });
-  };
+  const update = useMutation({
+    mutationFn: updateJob,
+    onSuccess: (updated) => {
+      queryClient.setQueryData(['job', jobId], updated);
+      queryClient.invalidateQueries({ queryKey: ['jobs'] });
+      setSavedNotice(true);
+      setTimeout(() => setSavedNotice(false), 2500);
+    },
+  });
 
   return (
-    <div className="job-page">
-      <div className="job-hero">
-        <div>
-          <p className="eyebrow">Job #{job.id}</p>
-          <h1>{job.customerName}</h1>
-          <p className="lead">{material} countertop project</p>
+    <div className="page-container">
+      <header className="top-bar">
+        <div className="breadcrumb">
+          <Link to="/" className="back-link">
+            ← All Quotes
+          </Link>
+          <h1>{job ? job.customerName : `Quote #${jobId}`}</h1>
         </div>
-        <Link to="/" className="text-link">
-          ← All jobs
-        </Link>
-      </div>
-      <QuoteBuilder
-        jobId={job.id}
-        material={material}
-        status={status}
-        onMaterialChange={updateMaterial}
-        onStatusChange={updateStatus}
-        initialShape={job.counterShape}
-        jobCreatedDate={job.createdDate}
-        onShapeChange={(nextShape) => {
-          updateJob({ ...job, material, counterShape: nextShape }).catch(
-            () => undefined,
-          );
-        }}
-      />
+        {savedNotice && <span className="saved-pill">Saved</span>}
+      </header>
+
+      {isLoading && <div className="card">Loading quote...</div>}
+      {error && <div className="card error-text">Could not load quote: {(error as Error).message}</div>}
+
+      {job && (
+        <QuoteStudio
+          initialCustomerName={job.customerName}
+          initialMaterial={job.material}
+          initialShape={job.shapeType}
+          initialEdgeProfile={job.edgeProfile}
+          initialLayoutJson={job.layoutJson}
+          submitLabel="Update Quote"
+          isSaving={update.isPending}
+          errorMessage={update.isError ? (update.error as Error).message : null}
+          onSave={(payload) =>
+            update.mutate({
+              ...job,
+              ...payload,
+            })
+          }
+        />
+      )}
     </div>
   );
 }

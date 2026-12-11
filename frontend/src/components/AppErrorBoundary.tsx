@@ -1,36 +1,36 @@
-import React from "react";
-import { Link } from "react-router-dom";
-import { RecoveryScene } from "./RecoveryScene";
+import React from 'react';
 
-export class AppErrorBoundary extends React.Component<
-  React.PropsWithChildren,
-  { hasError: boolean }
-> {
-  state = { hasError: false };
-  static getDerivedStateFromError() {
-    return { hasError: true };
+interface State {
+  hasError: boolean;
+  message: string;
+}
+
+// Catch unexpected render crashes so the user gets a clean recovery button instead of a blank screen
+export class AppErrorBoundary extends React.Component<{ children: React.ReactNode }, State> {
+  state: State = { hasError: false, message: '' };
+
+  static getDerivedStateFromError(error: Error): State {
+    return { hasError: true, message: error.message || 'Something went wrong.' };
   }
+
   render() {
-    return this.state.hasError ? (
-      <section className="state-page state-page--centered recovery-page">
-        <RecoveryScene type="error" />
-        <p className="eyebrow">A small detour</p>
-        <h1>We couldn’t load this page.</h1>
-        <p className="state-copy">
-          The workspace hit an unexpected pause. Refresh once, or return to your
-          job list and continue from there.
-        </p>
-        <div className="recovery-actions">
-          <button className="button" onClick={() => window.location.reload()}>
-            Refresh page
-          </button>
-          <Link to="/" className="text-link">
-            Back to jobs
-          </Link>
+    if (this.state.hasError) {
+      return (
+        <div className="page-container">
+          <div className="card empty-state">
+            <h2>Something went wrong</h2>
+            <p className="error-text">{this.state.message}</p>
+            <button
+              type="button"
+              className="btn-primary"
+              onClick={() => this.setState({ hasError: false, message: '' })}
+            >
+              Try Again
+            </button>
+          </div>
         </div>
-      </section>
-    ) : (
-      this.props.children
-    );
+      );
+    }
+    return this.props.children;
   }
 }

@@ -9,11 +9,17 @@ public class Job
     [Required]
     public string CustomerName { get; set; } = "";
 
-    [Required]
     public string Material { get; set; } = "";
 
-    [Required]
-    public string CounterShape { get; set; } = "";
+    public string ShapeType { get; set; } = "rectangle";
+
+    public string EdgeProfile { get; set; } = "eased";
+
+    public string LayoutJson { get; set; } = "";
+
+    public decimal TotalSqFt { get; set; }
+
+    public decimal TotalPrice { get; set; }
 
     public DateTime CreatedDate { get; set; }
 }

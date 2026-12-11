@@ -1,38 +1,51 @@
-type DimensionFieldProps = {
+import React, { useEffect, useState } from 'react';
+
+interface DimensionFieldProps {
   label: string;
   value: number;
-  onChange: (value: string) => void;
-  ariaLabel: string;
-  disabled?: boolean;
   min?: number;
   max?: number;
-};
+  onChange: (val: number) => void;
+}
 
-export function DimensionField({
+// Memoized numeric input so typing in one dimension doesn't re-render sibling inputs
+export const DimensionField = React.memo(function DimensionField({
   label,
   value,
+  min = 6,
+  max = 240,
   onChange,
-  ariaLabel,
-  disabled = false,
-  min,
-  max,
 }: DimensionFieldProps) {
+  const [draft, setDraft] = useState(String(value));
+  const [isEditing, setIsEditing] = useState(false);
+
+  useEffect(() => {
+    if (!isEditing) setDraft(String(value));
+  }, [isEditing, value]);
+
+  function commitDraft() {
+    const parsed = Number(draft);
+    if (draft.trim() && Number.isFinite(parsed)) {
+      onChange(Math.round(Math.min(max, Math.max(min, parsed)) * 2) / 2);
+    }
+    setIsEditing(false);
+  }
+
   return (
-    <label className="dimension-field">
-      <span>{label}</span>
+    <div className="dim-input">
+      <label htmlFor={`dimension-${label.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`}>{label}</label>
       <input
-        aria-label={ariaLabel}
-        disabled={disabled}
+        id={`dimension-${label.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`}
         type="number"
         min={min}
         max={max}
-        step="0.25"
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
+        step={0.5}
+        required
+        value={draft}
+        onFocus={() => setIsEditing(true)}
+        onChange={(e) => setDraft(e.target.value)}
+        onBlur={commitDraft}
       />
-      {min !== undefined && max !== undefined && (
-        <small className="dimension-range">Range {min}–{max} in</small>
-      )}
-    </label>
+    </div>
   );
-}
+});
