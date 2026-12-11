@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from "react";
 
 interface DimensionFieldProps {
   label: string;
@@ -33,9 +33,13 @@ export const DimensionField = React.memo(function DimensionField({
 
   return (
     <div className="dim-input">
-      <label htmlFor={`dimension-${label.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`}>{label}</label>
+      <label
+        htmlFor={`dimension-${label.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`}
+      >
+        {label}
+      </label>
       <input
-        id={`dimension-${label.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`}
+        id={`dimension-${label.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`}
         type="number"
         min={min}
         max={max}

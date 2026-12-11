@@ -1,5 +1,5 @@
-import React from 'react';
-import { QuoteBreakdown } from '../pricing';
+import React from "react";
+import { QuoteBreakdown } from "../pricing";
 
 interface QuoteSummaryCardProps {
   quote: QuoteBreakdown;
@@ -22,7 +22,11 @@ export const QuoteSummaryCard = React.memo(function QuoteSummaryCard({
       <div className="quote-header">
         <h3>Estimated Quote</h3>
         <span className="quote-total">
-          ${quote.totalPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+          $
+          {quote.totalPrice.toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })}
         </span>
       </div>
 
@@ -40,8 +44,16 @@ export const QuoteSummaryCard = React.memo(function QuoteSummaryCard({
 
       {errorMessage && <p className="error-text">{errorMessage}</p>}
 
-      <button type="submit" className="btn-primary btn-full" disabled={isSaving || isDisabled}>
-        {isSaving ? 'Saving...' : isDisabled ? 'Fix cutouts to save' : submitLabel}
+      <button
+        type="submit"
+        className="btn-primary btn-full"
+        disabled={isSaving || isDisabled}
+      >
+        {isSaving
+          ? "Saving..."
+          : isDisabled
+            ? "Fix cutouts to save"
+            : submitLabel}
       </button>
       <button
         type="button"

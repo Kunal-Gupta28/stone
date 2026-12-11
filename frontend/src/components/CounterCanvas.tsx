@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState } from "react";
 import {
   clampCutoutToBounds,
   CornerType,
@@ -7,7 +7,7 @@ import {
   CutoutItem,
   getShapeGeometry,
   MATERIALS,
-} from '../pricing';
+} from "../pricing";
 
 interface CounterCanvasProps {
   layout: CounterLayout;
@@ -17,15 +17,23 @@ interface CounterCanvasProps {
 }
 
 const NEXT_CORNER: Record<CornerType, CornerType> = {
-  square: 'radius',
-  radius: 'clipped',
-  clipped: 'square',
+  square: "radius",
+  radius: "clipped",
+  clipped: "square",
 };
 
-export default function CounterCanvas({ layout, materialId, invalidCutoutIds = new Set(), onChange }: CounterCanvasProps) {
+export default function CounterCanvas({
+  layout,
+  materialId,
+  invalidCutoutIds = new Set(),
+  onChange,
+}: CounterCanvasProps) {
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [draggingId, setDraggingId] = useState<string | null>(null);
-  const [dragOffset, setDragOffset] = useState<{ dx: number; dy: number }>({ dx: 0, dy: 0 });
+  const [dragOffset, setDragOffset] = useState<{ dx: number; dy: number }>({
+    dx: 0,
+    dy: 0,
+  });
 
   const geo = getShapeGeometry(layout);
   const mat = MATERIALS.find((m) => m.id === materialId) ?? MATERIALS[2];
@@ -36,7 +44,7 @@ export default function CounterCanvas({ layout, materialId, invalidCutoutIds = n
   const vbW = Math.max(80, geo.boundingWidth + pad * 2);
   const vbH = Math.max(50, geo.boundingHeight + pad * 2);
 
-  const polygonPoints = geo.points.map((p) => `${p.x},${p.y}`).join(' ');
+  const polygonPoints = geo.points.map((p) => `${p.x},${p.y}`).join(" ");
 
   function toggleEdge(edgeId: string, defaultFinished: boolean) {
     const current = layout.finishedEdges[edgeId] ?? defaultFinished;
@@ -50,7 +58,7 @@ export default function CounterCanvas({ layout, materialId, invalidCutoutIds = n
   }
 
   function cycleCorner(cornerId: string) {
-    const current = layout.corners[cornerId] ?? 'square';
+    const current = layout.corners[cornerId] ?? "square";
     onChange({
       ...layout,
       corners: {
@@ -107,9 +115,9 @@ export default function CounterCanvas({ layout, materialId, invalidCutoutIds = n
                 x: Math.round((pt.x - dragOffset.dx) * 2) / 2,
                 y: Math.round((pt.y - dragOffset.dy) * 2) / 2,
               },
-              geo
+              geo,
             )
-          : c
+          : c,
       ),
     });
   }
@@ -122,13 +130,15 @@ export default function CounterCanvas({ layout, materialId, invalidCutoutIds = n
     <div className="canvas-wrapper">
       <div className="canvas-legend">
         <span>
-          <i className="legend-line finished" /> Finished Edge (click edge to toggle)
+          <i className="legend-line finished" /> Finished Edge (click edge to
+          toggle)
         </span>
         <span>
           <i className="legend-line wall" /> Wall / Backsplash Edge
         </span>
         <span>
-          <i className="legend-dot" /> Corner (click to cycle Square / Radius / Clipped)
+          <i className="legend-dot" /> Corner (click to cycle Square / Radius /
+          Clipped)
         </span>
       </div>
 
@@ -141,8 +151,18 @@ export default function CounterCanvas({ layout, materialId, invalidCutoutIds = n
         onPointerLeave={handlePointerUp}
       >
         <defs>
-          <pattern id="grid12" width="12" height="12" patternUnits="userSpaceOnUse">
-            <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#e2e8f0" strokeWidth="0.35" />
+          <pattern
+            id="grid12"
+            width="12"
+            height="12"
+            patternUnits="userSpaceOnUse"
+          >
+            <path
+              d="M 12 0 L 0 0 0 12"
+              fill="none"
+              stroke="#e2e8f0"
+              strokeWidth="0.35"
+            />
           </pattern>
         </defs>
 
@@ -154,12 +174,21 @@ export default function CounterCanvas({ layout, materialId, invalidCutoutIds = n
 
         {/* Edges */}
         {geo.edges.map((edge) => {
-          const isFinished = layout.finishedEdges[edge.id] ?? edge.defaultFinished;
+          const isFinished =
+            layout.finishedEdges[edge.id] ?? edge.defaultFinished;
           const midX = (edge.x1 + edge.x2) / 2;
           const midY = (edge.y1 + edge.y2) / 2;
           const isHorizontal = Math.abs(edge.y1 - edge.y2) < 0.01;
-          const labelOffsetX = isHorizontal ? 0 : edge.y2 > edge.y1 ? 5.5 : -5.5;
-          const labelOffsetY = isHorizontal ? (edge.x2 > edge.x1 ? -3.5 : 5.5) : 0;
+          const labelOffsetX = isHorizontal
+            ? 0
+            : edge.y2 > edge.y1
+              ? 5.5
+              : -5.5;
+          const labelOffsetY = isHorizontal
+            ? edge.x2 > edge.x1
+              ? -3.5
+              : 5.5
+            : 0;
 
           return (
             <g
@@ -182,9 +211,9 @@ export default function CounterCanvas({ layout, materialId, invalidCutoutIds = n
                 y1={edge.y1}
                 x2={edge.x2}
                 y2={edge.y2}
-                stroke={isFinished ? '#2563eb' : '#94a3b8'}
+                stroke={isFinished ? "#2563eb" : "#94a3b8"}
                 strokeWidth={isFinished ? 1.8 : 1.2}
-                strokeDasharray={isFinished ? undefined : '2.5 2'}
+                strokeDasharray={isFinished ? undefined : "2.5 2"}
               />
               {/* Dimension label */}
               <text
@@ -194,7 +223,7 @@ export default function CounterCanvas({ layout, materialId, invalidCutoutIds = n
                 dominantBaseline="middle"
                 className="dim-label"
               >
-                {edge.lengthIn.toFixed(1).replace(/\.0$/, '')}&quot;
+                {edge.lengthIn.toFixed(1).replace(/\.0$/, "")}&quot;
               </text>
             </g>
           );
@@ -215,8 +244,13 @@ export default function CounterCanvas({ layout, materialId, invalidCutoutIds = n
               />
             );
           }
-          const ct = layout.corners[corner.id] ?? 'square';
-          const fill = ct === 'square' ? '#1e293b' : ct === 'radius' ? '#10b981' : '#8b5cf6';
+          const ct = layout.corners[corner.id] ?? "square";
+          const fill =
+            ct === "square"
+              ? "#1e293b"
+              : ct === "radius"
+                ? "#10b981"
+                : "#8b5cf6";
           return (
             <g
               key={corner.id}
@@ -232,14 +266,14 @@ export default function CounterCanvas({ layout, materialId, invalidCutoutIds = n
                 stroke="#ffffff"
                 strokeWidth={0.6}
               />
-              {ct !== 'square' && (
+              {ct !== "square" && (
                 <text
                   x={corner.x}
                   y={corner.y - 3.5}
                   textAnchor="middle"
                   className="corner-badge"
                 >
-                  {ct === 'radius' ? 'R' : 'C'}
+                  {ct === "radius" ? "R" : "C"}
                 </text>
               )}
             </g>
@@ -249,7 +283,7 @@ export default function CounterCanvas({ layout, materialId, invalidCutoutIds = n
         {/* Draggable Cutouts (Sinks / Cooktops / Faucet holes) */}
         {layout.cutouts.map((cut) => {
           const info = CUTOUT_CATALOG[cut.type];
-          const isFaucet = cut.type === 'faucet-hole';
+          const isFaucet = cut.type === "faucet-hole";
           const isInvalid = invalidCutoutIds.has(cut.id);
           return (
             <g
@@ -264,8 +298,8 @@ export default function CounterCanvas({ layout, materialId, invalidCutoutIds = n
                   cy={cut.height / 2}
                   r={cut.width / 2}
                   fill="#ffffff"
-                    stroke={isInvalid ? '#dc2626' : '#0f172a'}
-                    strokeWidth={isInvalid ? 1.4 : 0.8}
+                  stroke={isInvalid ? "#dc2626" : "#0f172a"}
+                  strokeWidth={isInvalid ? 1.4 : 0.8}
                 />
               ) : (
                 <>
@@ -274,11 +308,13 @@ export default function CounterCanvas({ layout, materialId, invalidCutoutIds = n
                     y={0}
                     width={cut.width}
                     height={cut.height}
-                    rx={cut.type === 'undermount-sink' ? 2.5 : 0.8}
+                    rx={cut.type === "undermount-sink" ? 2.5 : 0.8}
                     fill="#ffffff"
-                    stroke={isInvalid ? '#dc2626' : '#0f172a'}
+                    stroke={isInvalid ? "#dc2626" : "#0f172a"}
                     strokeWidth={isInvalid ? 1.4 : 0.9}
-                    strokeDasharray={cut.type === 'undermount-sink' ? '1.5 1' : undefined}
+                    strokeDasharray={
+                      cut.type === "undermount-sink" ? "1.5 1" : undefined
+                    }
                   />
                   {/* Inner basin / burner detail */}
                   <rect

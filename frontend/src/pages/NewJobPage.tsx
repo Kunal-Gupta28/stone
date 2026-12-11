@@ -1,7 +1,7 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Link, useNavigate } from 'react-router-dom';
-import { createJob } from '../api';
-import QuoteStudio from '../components/QuoteStudio';
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Link, useNavigate } from "react-router-dom";
+import { createJob } from "../api";
+import QuoteStudio from "../components/QuoteStudio";
 
 export function NewJobPage() {
   const navigate = useNavigate();
@@ -10,7 +10,7 @@ export function NewJobPage() {
   const create = useMutation({
     mutationFn: createJob,
     onSuccess: (created) => {
-      queryClient.invalidateQueries({ queryKey: ['jobs'] });
+      queryClient.invalidateQueries({ queryKey: ["jobs"] });
       navigate(`/jobs/${created.id}`);
     },
   });

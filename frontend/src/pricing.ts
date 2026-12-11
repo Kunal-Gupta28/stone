@@ -1,28 +1,28 @@
-export type ShapeType = 'rectangle' | 'l-shape' | 'u-shape';
+export type ShapeType = "rectangle" | "l-shape" | "u-shape";
 
 export type MaterialId =
-  | 'Granite'
-  | 'Quartz'
-  | 'Marble'
-  | 'Quartzite'
-  | 'Butcher Block'
-  | 'Laminate';
+  | "Granite"
+  | "Quartz"
+  | "Marble"
+  | "Quartzite"
+  | "Butcher Block"
+  | "Laminate";
 
 export type EdgeProfileId =
-  | 'eased'
-  | 'half-bullnose'
-  | 'full-bullnose'
-  | 'ogee'
-  | 'mitered';
+  | "eased"
+  | "half-bullnose"
+  | "full-bullnose"
+  | "ogee"
+  | "mitered";
 
-export type CornerType = 'square' | 'radius' | 'clipped';
+export type CornerType = "square" | "radius" | "clipped";
 
 export type CutoutType =
-  | 'undermount-sink'
-  | 'dropin-sink'
-  | 'farmhouse-sink'
-  | 'cooktop'
-  | 'faucet-hole';
+  | "undermount-sink"
+  | "dropin-sink"
+  | "farmhouse-sink"
+  | "cooktop"
+  | "faucet-hole";
 
 export interface CutoutItem {
   id: string;
@@ -66,12 +66,54 @@ export const MATERIALS: {
   accent: string;
   description: string;
 }[] = [
-  { id: 'Laminate', name: 'Laminate', pricePerSqFt: 35, color: '#e5e0d8', accent: '#b8b0a2', description: 'Budget-friendly, low maintenance' },
-  { id: 'Butcher Block', name: 'Butcher Block', pricePerSqFt: 55, color: '#d8b48a', accent: '#a87c4f', description: 'Warm hardwood, oil-finished' },
-  { id: 'Granite', name: 'Granite (Standard)', pricePerSqFt: 65, color: '#cbd2d9', accent: '#616e7c', description: 'Natural stone, heat resistant' },
-  { id: 'Quartz', name: 'Quartz (Engineered)', pricePerSqFt: 85, color: '#f4f5f7', accent: '#9aa5b1', description: 'Non-porous, consistent veining' },
-  { id: 'Marble', name: 'Marble', pricePerSqFt: 110, color: '#f8f9fa', accent: '#cbd5e1', description: 'Classic luxury, soft veining' },
-  { id: 'Quartzite', name: 'Quartzite (Natural)', pricePerSqFt: 125, color: '#e2e8f0', accent: '#64748b', description: 'Ultra-hard natural stone' },
+  {
+    id: "Laminate",
+    name: "Laminate",
+    pricePerSqFt: 35,
+    color: "#e5e0d8",
+    accent: "#b8b0a2",
+    description: "Budget-friendly, low maintenance",
+  },
+  {
+    id: "Butcher Block",
+    name: "Butcher Block",
+    pricePerSqFt: 55,
+    color: "#d8b48a",
+    accent: "#a87c4f",
+    description: "Warm hardwood, oil-finished",
+  },
+  {
+    id: "Granite",
+    name: "Granite (Standard)",
+    pricePerSqFt: 65,
+    color: "#cbd2d9",
+    accent: "#616e7c",
+    description: "Natural stone, heat resistant",
+  },
+  {
+    id: "Quartz",
+    name: "Quartz (Engineered)",
+    pricePerSqFt: 85,
+    color: "#f4f5f7",
+    accent: "#9aa5b1",
+    description: "Non-porous, consistent veining",
+  },
+  {
+    id: "Marble",
+    name: "Marble",
+    pricePerSqFt: 110,
+    color: "#f8f9fa",
+    accent: "#cbd5e1",
+    description: "Classic luxury, soft veining",
+  },
+  {
+    id: "Quartzite",
+    name: "Quartzite (Natural)",
+    pricePerSqFt: 125,
+    color: "#e2e8f0",
+    accent: "#64748b",
+    description: "Ultra-hard natural stone",
+  },
 ];
 
 export const EDGE_PROFILES: {
@@ -79,36 +121,61 @@ export const EDGE_PROFILES: {
   name: string;
   pricePerLnFt: number;
 }[] = [
-  { id: 'eased', name: 'Eased / Straight (Included)', pricePerLnFt: 0 },
-  { id: 'half-bullnose', name: 'Half Bullnose / Bevel', pricePerLnFt: 12 },
-  { id: 'full-bullnose', name: 'Full Bullnose', pricePerLnFt: 18 },
-  { id: 'ogee', name: 'Ogee', pricePerLnFt: 25 },
-  { id: 'mitered', name: 'Mitered (2" Thick)', pricePerLnFt: 45 },
+  { id: "eased", name: "Eased / Straight (Included)", pricePerLnFt: 0 },
+  { id: "half-bullnose", name: "Half Bullnose / Bevel", pricePerLnFt: 12 },
+  { id: "full-bullnose", name: "Full Bullnose", pricePerLnFt: 18 },
+  { id: "ogee", name: "Ogee", pricePerLnFt: 25 },
+  { id: "mitered", name: 'Mitered (2" Thick)', pricePerLnFt: 45 },
 ];
 
-export const CORNER_PRICES: Record<CornerType, { label: string; price: number }> = {
-  square: { label: 'Square (90°)', price: 0 },
-  radius: { label: 'Radius (Rounded)', price: 35 },
-  clipped: { label: 'Clipped (Angled)', price: 45 },
+export const CORNER_PRICES: Record<
+  CornerType,
+  { label: string; price: number }
+> = {
+  square: { label: "Square (90°)", price: 0 },
+  radius: { label: "Radius (Rounded)", price: 35 },
+  clipped: { label: "Clipped (Angled)", price: 45 },
 };
 
 export const CUTOUT_CATALOG: Record<
   CutoutType,
   { label: string; price: number; defaultW: number; defaultH: number }
 > = {
-  'undermount-sink': { label: 'Undermount Sink', price: 250, defaultW: 30, defaultH: 18 },
-  'dropin-sink': { label: 'Drop-In Sink', price: 150, defaultW: 33, defaultH: 22 },
-  'farmhouse-sink': { label: 'Farmhouse Sink', price: 325, defaultW: 33, defaultH: 20 },
-  cooktop: { label: 'Cooktop / Hob', price: 175, defaultW: 30, defaultH: 21 },
-  'faucet-hole': { label: 'Extra Faucet Hole', price: 25, defaultW: 4, defaultH: 4 },
+  "undermount-sink": {
+    label: "Undermount Sink",
+    price: 250,
+    defaultW: 30,
+    defaultH: 18,
+  },
+  "dropin-sink": {
+    label: "Drop-In Sink",
+    price: 150,
+    defaultW: 33,
+    defaultH: 22,
+  },
+  "farmhouse-sink": {
+    label: "Farmhouse Sink",
+    price: 325,
+    defaultW: 33,
+    defaultH: 20,
+  },
+  cooktop: { label: "Cooktop / Hob", price: 175, defaultW: 30, defaultH: 21 },
+  "faucet-hole": {
+    label: "Extra Faucet Hole",
+    price: 25,
+    defaultW: 4,
+    defaultH: 4,
+  },
 };
 
-export const WASTE_FACTOR = 0.10; // 10% slab wastage
+export const WASTE_FACTOR = 0.1; // 10% slab wastage
 export const BACKSPLASH_PER_LN_FT = 18;
 export const INSTALL_FLAT_FEE = 350;
 export const INSIDE_CORNER_FEE = 25;
 
-export function createDefaultLayout(shape: ShapeType = 'rectangle'): CounterLayout {
+export function createDefaultLayout(
+  shape: ShapeType = "rectangle",
+): CounterLayout {
   return {
     shape,
     rectWidth: 96,
@@ -127,8 +194,8 @@ export function createDefaultLayout(shape: ShapeType = 'rectangle'): CounterLayo
     corners: {},
     cutouts: [
       {
-        id: 'sink-1',
-        type: 'undermount-sink',
+        id: "sink-1",
+        type: "undermount-sink",
         x: 34,
         y: 4,
         width: 30,
@@ -167,7 +234,7 @@ export interface ShapeGeometry {
 }
 
 export function getShapeGeometry(layout: CounterLayout): ShapeGeometry {
-  if (layout.shape === 'rectangle') {
+  if (layout.shape === "rectangle") {
     const w = Math.max(12, layout.rectWidth);
     const d = Math.max(12, layout.rectDepth);
     const pts = [
@@ -176,10 +243,14 @@ export function getShapeGeometry(layout: CounterLayout): ShapeGeometry {
       { x: w, y: d },
       { x: 0, y: d },
     ];
-    return buildGeometry(pts, [false, true, true, true], [false, false, false, false]);
+    return buildGeometry(
+      pts,
+      [false, true, true, true],
+      [false, false, false, false],
+    );
   }
 
-  if (layout.shape === 'l-shape') {
+  if (layout.shape === "l-shape") {
     const tw = Math.max(36, layout.lTopWidth);
     const td = Math.max(12, layout.lTopDepth);
     const ll = Math.max(td + 12, layout.lLegLength);
@@ -196,7 +267,7 @@ export function getShapeGeometry(layout: CounterLayout): ShapeGeometry {
     return buildGeometry(
       pts,
       [false, true, true, true, true, false],
-      [false, false, false, true, false, false]
+      [false, false, false, true, false, false],
     );
   }
 
@@ -226,14 +297,14 @@ export function getShapeGeometry(layout: CounterLayout): ShapeGeometry {
   return buildGeometry(
     pts,
     [false, false, true, true, true, true, true, false],
-    [false, false, false, false, true, true, false, false]
+    [false, false, false, false, true, true, false, false],
   );
 }
 
 function buildGeometry(
   pts: { x: number; y: number }[],
   defaultFinished: boolean[],
-  isInsideCorner: boolean[]
+  isInsideCorner: boolean[],
 ): ShapeGeometry {
   const edges: PolygonEdge[] = [];
   const corners: PolygonCorner[] = [];
@@ -279,7 +350,10 @@ function buildGeometry(
 }
 
 // Keep cutouts inside the slab so shrinking dimensions never leaves a sink floating in mid-air
-export function clampCutoutToBounds(cut: CutoutItem, geo: ShapeGeometry): CutoutItem {
+export function clampCutoutToBounds(
+  cut: CutoutItem,
+  geo: ShapeGeometry,
+): CutoutItem {
   const maxX = Math.max(1, geo.boundingWidth - cut.width - 1);
   const maxY = Math.max(1, geo.boundingHeight - cut.height - 1);
   return {
@@ -294,13 +368,19 @@ export interface CutoutValidationIssue {
   message: string;
 }
 
-function pointInPolygon(point: { x: number; y: number }, polygon: { x: number; y: number }[]) {
+function pointInPolygon(
+  point: { x: number; y: number },
+  polygon: { x: number; y: number }[],
+) {
   let inside = false;
   for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
     const a = polygon[i];
     const b = polygon[j];
-    const crosses = (a.y > point.y) !== (b.y > point.y);
-    if (crosses && point.x < ((b.x - a.x) * (point.y - a.y)) / (b.y - a.y) + a.x) {
+    const crosses = a.y > point.y !== b.y > point.y;
+    if (
+      crosses &&
+      point.x < ((b.x - a.x) * (point.y - a.y)) / (b.y - a.y) + a.x
+    ) {
       inside = !inside;
     }
   }
@@ -308,7 +388,9 @@ function pointInPolygon(point: { x: number; y: number }, polygon: { x: number; y
 }
 
 /** Validate that every cutout fits on the actual counter shape and does not collide. */
-export function validateCutouts(layout: CounterLayout): CutoutValidationIssue[] {
+export function validateCutouts(
+  layout: CounterLayout,
+): CutoutValidationIssue[] {
   const geo = getShapeGeometry(layout);
   const issues: CutoutValidationIssue[] = [];
 
@@ -320,7 +402,10 @@ export function validateCutouts(layout: CounterLayout): CutoutValidationIssue[] 
       { x: cut.x, y: cut.y + cut.height },
     ];
     if (!corners.every((point) => pointInPolygon(point, geo.points))) {
-      issues.push({ cutoutIds: [cut.id], message: `${CUTOUT_CATALOG[cut.type].label} must fit fully on the countertop.` });
+      issues.push({
+        cutoutIds: [cut.id],
+        message: `${CUTOUT_CATALOG[cut.type].label} must fit fully on the countertop.`,
+      });
     }
   }
 
@@ -329,8 +414,10 @@ export function validateCutouts(layout: CounterLayout): CutoutValidationIssue[] 
     for (let j = i + 1; j < layout.cutouts.length; j++) {
       const b = layout.cutouts[j];
       const overlaps =
-        a.x < b.x + b.width && a.x + a.width > b.x &&
-        a.y < b.y + b.height && a.y + a.height > b.y;
+        a.x < b.x + b.width &&
+        a.x + a.width > b.x &&
+        a.y < b.y + b.height &&
+        a.y + a.height > b.y;
       if (overlaps) {
         issues.push({
           cutoutIds: [a.id, b.id],
@@ -361,14 +448,15 @@ export interface QuoteBreakdown {
 export function calculateQuote(
   layout: CounterLayout,
   materialId: string,
-  edgeProfileId: string
+  edgeProfileId: string,
 ): QuoteBreakdown {
   const geo = getShapeGeometry(layout);
   const netSqFt = geo.areaSqIn / 144;
   const billableSqFt = netSqFt * (1 + WASTE_FACTOR);
 
   const mat = MATERIALS.find((m) => m.id === materialId) ?? MATERIALS[2];
-  const edge = EDGE_PROFILES.find((e) => e.id === edgeProfileId) ?? EDGE_PROFILES[0];
+  const edge =
+    EDGE_PROFILES.find((e) => e.id === edgeProfileId) ?? EDGE_PROFILES[0];
 
   let finishedIn = 0;
   let wallIn = 0;
@@ -404,28 +492,28 @@ export function calculateQuote(
     if (c.isInside) {
       insideCount++;
     } else {
-      const ct = layout.corners[c.id] ?? 'square';
-      if (ct === 'radius') radiusCount++;
-      if (ct === 'clipped') clippedCount++;
+      const ct = layout.corners[c.id] ?? "square";
+      if (ct === "radius") radiusCount++;
+      if (ct === "clipped") clippedCount++;
     }
   }
   if (radiusCount > 0) {
     items.push({
-      label: 'Radius Corners',
+      label: "Radius Corners",
       detail: `${radiusCount} × $35`,
       amount: radiusCount * 35,
     });
   }
   if (clippedCount > 0) {
     items.push({
-      label: 'Clipped Corners',
+      label: "Clipped Corners",
       detail: `${clippedCount} × $45`,
       amount: clippedCount * 45,
     });
   }
   if (insideCount > 0) {
     items.push({
-      label: 'Inside Corner Transitions',
+      label: "Inside Corner Transitions",
       detail: `${insideCount} × $${INSIDE_CORNER_FEE}`,
       amount: insideCount * INSIDE_CORNER_FEE,
     });
@@ -436,7 +524,10 @@ export function calculateQuote(
   for (const cut of layout.cutouts) {
     cutoutCounts[cut.type] = (cutoutCounts[cut.type] ?? 0) + 1;
   }
-  for (const [type, count] of Object.entries(cutoutCounts) as [CutoutType, number][]) {
+  for (const [type, count] of Object.entries(cutoutCounts) as [
+    CutoutType,
+    number,
+  ][]) {
     const info = CUTOUT_CATALOG[type];
     items.push({
       label: info.label,
@@ -457,8 +548,8 @@ export function calculateQuote(
   // 6. Templating & Installation
   if (layout.includeInstall) {
     items.push({
-      label: 'Laser Templating & Installation',
-      detail: 'Flat fee',
+      label: "Laser Templating & Installation",
+      detail: "Flat fee",
       amount: INSTALL_FLAT_FEE,
     });
   }

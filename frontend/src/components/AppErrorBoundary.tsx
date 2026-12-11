@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 interface State {
   hasError: boolean;
@@ -6,11 +6,17 @@ interface State {
 }
 
 // Catch unexpected render crashes so the user gets a clean recovery button instead of a blank screen
-export class AppErrorBoundary extends React.Component<{ children: React.ReactNode }, State> {
-  state: State = { hasError: false, message: '' };
+export class AppErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  State
+> {
+  state: State = { hasError: false, message: "" };
 
   static getDerivedStateFromError(error: Error): State {
-    return { hasError: true, message: error.message || 'Something went wrong.' };
+    return {
+      hasError: true,
+      message: error.message || "Something went wrong.",
+    };
   }
 
   render() {
@@ -23,7 +29,7 @@ export class AppErrorBoundary extends React.Component<{ children: React.ReactNod
             <button
               type="button"
               className="btn-primary"
-              onClick={() => this.setState({ hasError: false, message: '' })}
+              onClick={() => this.setState({ hasError: false, message: "" })}
             >
               Try Again
             </button>

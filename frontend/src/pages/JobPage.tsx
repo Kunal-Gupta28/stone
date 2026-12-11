@@ -1,8 +1,8 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { getJob, updateJob } from '../api';
-import QuoteStudio from '../components/QuoteStudio';
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { getJob, updateJob } from "../api";
+import QuoteStudio from "../components/QuoteStudio";
 
 export function JobPage() {
   const { id } = useParams();
@@ -10,8 +10,12 @@ export function JobPage() {
   const queryClient = useQueryClient();
   const [savedNotice, setSavedNotice] = useState(false);
 
-  const { data: job, isLoading, error } = useQuery({
-    queryKey: ['job', jobId],
+  const {
+    data: job,
+    isLoading,
+    error,
+  } = useQuery({
+    queryKey: ["job", jobId],
     queryFn: () => getJob(jobId),
     enabled: Number.isFinite(jobId),
   });
@@ -19,8 +23,8 @@ export function JobPage() {
   const update = useMutation({
     mutationFn: updateJob,
     onSuccess: (updated) => {
-      queryClient.setQueryData(['job', jobId], updated);
-      queryClient.invalidateQueries({ queryKey: ['jobs'] });
+      queryClient.setQueryData(["job", jobId], updated);
+      queryClient.invalidateQueries({ queryKey: ["jobs"] });
       setSavedNotice(true);
       setTimeout(() => setSavedNotice(false), 2500);
     },
@@ -39,7 +43,11 @@ export function JobPage() {
       </header>
 
       {isLoading && <div className="card">Loading quote...</div>}
-      {error && <div className="card error-text">Could not load quote: {(error as Error).message}</div>}
+      {error && (
+        <div className="card error-text">
+          Could not load quote: {(error as Error).message}
+        </div>
+      )}
 
       {job && (
         <QuoteStudio

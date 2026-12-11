@@ -1,13 +1,17 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { deleteJob, getJobs } from '../api';
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { deleteJob, getJobs } from "../api";
 
 export function JobsPage() {
   const queryClient = useQueryClient();
-  const [search, setSearch] = useState('');
-  const { data: jobs, isLoading, error } = useQuery({
-    queryKey: ['jobs'],
+  const [search, setSearch] = useState("");
+  const {
+    data: jobs,
+    isLoading,
+    error,
+  } = useQuery({
+    queryKey: ["jobs"],
     queryFn: getJobs,
   });
 
@@ -18,16 +22,19 @@ export function JobsPage() {
     return (
       j.customerName.toLowerCase().includes(q) ||
       j.material.toLowerCase().includes(q) ||
-      (j.shapeType || '').toLowerCase().includes(q)
+      (j.shapeType || "").toLowerCase().includes(q)
     );
   });
 
   const remove = useMutation({
     mutationFn: deleteJob,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['jobs'] }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["jobs"] }),
   });
 
-  const totalValue = (jobs ?? []).reduce((sum, j) => sum + (j.totalPrice || 0), 0);
+  const totalValue = (jobs ?? []).reduce(
+    (sum, j) => sum + (j.totalPrice || 0),
+    0,
+  );
   const avgValue = jobs && jobs.length > 0 ? totalValue / jobs.length : 0;
 
   return (
@@ -35,7 +42,9 @@ export function JobsPage() {
       <div className="page-heading">
         <div>
           <h1>Saved Quotes</h1>
-          <p className="subtitle">Countertop fabrication estimates &amp; 2D layouts</p>
+          <p className="subtitle">
+            Countertop fabrication estimates &amp; 2D layouts
+          </p>
         </div>
       </div>
 
@@ -47,17 +56,33 @@ export function JobsPage() {
           </div>
           <div className="stat-card">
             <span>Total Pipeline</span>
-            <strong>${totalValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>
+            <strong>
+              $
+              {totalValue.toLocaleString("en-US", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              })}
+            </strong>
           </div>
           <div className="stat-card">
             <span>Average Quote</span>
-            <strong>${avgValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>
+            <strong>
+              $
+              {avgValue.toLocaleString("en-US", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              })}
+            </strong>
           </div>
         </div>
       )}
 
       {isLoading && <div className="card">Loading saved quotes...</div>}
-      {error && <div className="card error-text">Failed to load jobs: {(error as Error).message}</div>}
+      {error && (
+        <div className="card error-text">
+          Failed to load jobs: {(error as Error).message}
+        </div>
+      )}
 
       {jobs && jobs.length === 0 && (
         <div className="card empty-state">
@@ -70,13 +95,24 @@ export function JobsPage() {
 
       {jobs && jobs.length > 0 && (
         <div className="card table-card">
-          <div style={{ padding: '12px 16px', borderBottom: '1px solid var(--border)' }}>
+          <div
+            style={{
+              padding: "12px 16px",
+              borderBottom: "1px solid var(--border)",
+            }}
+          >
             <input
               type="search"
               placeholder="Search quotes by customer, material, or shape..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              style={{ width: '100%', maxWidth: 360, padding: '7px 10px', border: '1px solid var(--border)', borderRadius: 7 }}
+              style={{
+                width: "100%",
+                maxWidth: 360,
+                padding: "7px 10px",
+                border: "1px solid var(--border)",
+                borderRadius: 7,
+              }}
             />
           </div>
           <table className="jobs-table">
@@ -100,14 +136,22 @@ export function JobsPage() {
                       {job.customerName}
                     </Link>
                   </td>
-                  <td><span className="shape-badge">{job.shapeType || 'rectangle'}</span></td>
-                  <td>{job.material || '—'}</td>
-                  <td className="cap">{(job.edgeProfile || 'eased').replace('-', ' ')}</td>
-                  <td className="num">{job.totalSqFt ? `${job.totalSqFt.toFixed(1)} sq ft` : '—'}</td>
+                  <td>
+                    <span className="shape-badge">
+                      {job.shapeType || "rectangle"}
+                    </span>
+                  </td>
+                  <td>{job.material || "—"}</td>
+                  <td className="cap">
+                    {(job.edgeProfile || "eased").replace("-", " ")}
+                  </td>
+                  <td className="num">
+                    {job.totalSqFt ? `${job.totalSqFt.toFixed(1)} sq ft` : "—"}
+                  </td>
                   <td className="num price-cell">
                     {job.totalPrice
-                      ? `$${job.totalPrice.toLocaleString('en-US', { minimumFractionDigits: 2 })}`
-                      : '—'}
+                      ? `$${job.totalPrice.toLocaleString("en-US", { minimumFractionDigits: 2 })}`
+                      : "—"}
                   </td>
                   <td>{new Date(job.createdDate).toLocaleDateString()}</td>
                   <td className="actions-cell">
@@ -118,7 +162,9 @@ export function JobsPage() {
                       type="button"
                       className="btn-ghost danger"
                       onClick={() => {
-                        if (window.confirm(`Delete quote "${job.customerName}"?`)) {
+                        if (
+                          window.confirm(`Delete quote "${job.customerName}"?`)
+                        ) {
                           remove.mutate(job.id);
                         }
                       }}
